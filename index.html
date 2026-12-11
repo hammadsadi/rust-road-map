@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rust শেখার রোডম্যাপ</title>
+<meta name="description" content="Rust শেখার রোডম্যাপ: বেসিক থেকে অ্যাডভান্সড, টপিক চেকলিস্ট ও প্রজেক্টসহ।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, focused and steady
+   IDEA an oxidised-iron route map: each module a station on one line from setup to final project
+   PICTURE the route band, every station a ring that fills with that module's progress, overall % large
+   COLOUR white ground, near-black ink, iron-oxide orange field, steel blue-grey support, green for done
+   TYPE Space Grotesk for numbers + Hind Siliguri for Bangla text
+   LAYOUT laptop: orange band with title left, % and next step right, route across; modules below, topics left, prompts right. phone: stacked, route scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1c1714,#f2ece7);--mute:light-dark(#5d5550,#b4aaa3);--band:light-dark(#b83a0e,#6e250c);--bandink:#fff7f1;--ox:light-dark(#b83a0e,#ff8a5c);--steel:light-dark(#3d5566,#9db6c7);--line:light-dark(#e6e0dc,#2f2925);--card:light-dark(#faf7f5,#1c1816);--chip:light-dark(#f1ebe7,#2a2420);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,52px))}
+.top{display:grid;gap:24px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.01em;margin:0 0 10px;font-weight:700}
+.lead{margin:0;font-size:17px;max-width:36em;opacity:.92}
+.stat{display:flex;gap:20px;align-items:flex-end;justify-content:flex-end}
+.big{font:700 clamp(56px,8vw,88px)/.9 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.next{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:12px 14px;max-width:320px;font-size:15px}
+.next b{display:block;font-size:14px;opacity:.85;font-weight:500}
+.next a{color:var(--bandink);font-weight:600}
+.route{overflow-x:auto;margin-top:32px;padding-bottom:6px}
+.track{position:relative;display:flex;justify-content:space-between;min-width:640px;padding-top:4px}
+.track::before{content:"";position:absolute;left:18px;right:18px;top:22px;height:4px;background:rgba(255,255,255,.35);border-radius:2px}
+.stn{position:relative;background:none;border:0;color:var(--bandink);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:0;font:inherit;width:40px}
+.ring{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#fff calc(var(--p)*1%),rgba(255,255,255,.25) 0);transition:transform .15s}
+.ring span{width:30px;height:30px;border-radius:50%;background:var(--band);display:grid;place-items:center;font:700 14px "Space Grotesk",sans-serif}
+.stn.full .ring span{background:#fff;color:var(--band)}
+.stn:hover .ring,.stn:focus-visible .ring{transform:scale(1.12)}
+.stn small{font-size:13px;white-space:nowrap;opacity:.9}
+.phases{display:flex;justify-content:space-between;min-width:640px;font-size:13px;opacity:.85;margin-top:10px;border-top:1px solid rgba(255,255,255,.3);padding-top:6px}
+.save{font-size:13px;opacity:.85;margin-top:10px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 6px}
+.phase-h{display:flex;align-items:baseline;gap:12px;margin:36px 0 12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.phase-h:first-child{margin-top:0}
+.phase-h span{color:var(--mute);font-size:15px}
+details.mod{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:12px;scroll-margin-top:16px}
+details.mod[open]{border-color:color-mix(in srgb,var(--ox) 45%,var(--line))}
+summary{list-style:none;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.mring{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ox) calc(var(--p)*1%),var(--line) 0)}
+.mring span{width:34px;height:34px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif}
+.mod.full .mring{background:var(--ok)}
+.st{font-size:19px;font-weight:700;line-height:1.3}
+.sm{color:var(--mute);font-size:14px}
+.cnt{font:500 15px "Space Grotesk",sans-serif;white-space:nowrap;color:var(--mute)}
+.mod.full .cnt{color:var(--ok)}
+.body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;padding:4px 16px 18px 78px}
+h3{font-size:15px;margin:0 0 8px;color:var(--steel);font-weight:600}
+ul.tp{list-style:none;margin:0;padding:0}
+.tp li{border-bottom:1px solid var(--line)}
+.tp label{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;cursor:pointer}
+.tp input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--ox)}
+.tp li.done label>span{color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mute) 60%,transparent)}
+.tp li.step{border:1px solid color-mix(in srgb,var(--ox) 40%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--ox) 7%,var(--bg));margin-top:12px;padding:2px 8px}
+.tp li.step b{color:var(--ox)}
+code{font-family:ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:.86em;background:var(--chip);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.pr{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.pr li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:15px}
+button.copy{font:600 13px "Hind Siliguri",sans-serif;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:34px;white-space:nowrap}
+button.copy:hover{border-color:var(--ox)}
+button.copy.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.meta{font-size:14px;color:var(--mute);margin:0 0 6px}
+.cmdbox{position:relative;margin-bottom:12px}
+pre{overflow-x:auto;background:#1c1714;color:#f2ece7;border-radius:8px;padding:12px 14px;margin:0;font:13px/1.55 ui-monospace,Menlo,monospace}
+.cmdbox .copy{position:absolute;top:6px;right:6px;background:#3a302a;color:#fff;border-color:#4a3e36}
+.chk{font-size:15px;border-left:3px solid var(--ok);padding:4px 10px;margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.rules{margin:0;padding-left:1.2em}
+.rules li{margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.io{color:var(--ink);border-color:var(--ox);font-weight:600}
+.reset{background:none;border:1px solid var(--line);color:var(--mute);border-radius:6px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.stat{justify-content:flex-start}.body{grid-template-columns:minmax(0,1fr);padding-left:16px}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){summary{grid-template-columns:44px minmax(0,1fr);gap:10px}.cnt{grid-column:2}.stat{flex-wrap:wrap}.st{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.ring{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Rust শেখার রোডম্যাপ</h1>
+        <p class="lead">বেসিক থেকে অ্যাডভান্সড, ১৫টা মডিউলে প্রায় ১৪ সপ্তাহ। প্রতিদিন ১–১.৫ ঘণ্টা। প্রতিটা টপিক শেষ হলে টিক দিন, প্রশ্নগুলো কপি করে Claude-কে জিজ্ঞেস করুন।</p>
+      </div>
+      <div class="stat">
+        <div><div class="big" id="pct">0%</div><div style="font-size:14px;opacity:.9" id="pctl">০টা টপিক শেষ</div></div>
+        <div class="next" id="next"></div>
+      </div>
+    </div>
+    <div class="route" aria-label="মডিউল রুট">
+      <div class="track" id="track"></div>
+      <div class="phases"><span>বেসিক</span><span>ইন্টারমিডিয়েট</span><span>অ্যাডভান্সড</span><span>বাস্তব প্রয়োগ</span></div>
+    </div>
+    <div class="save" id="save">অগ্রগতি লোড হচ্ছে…</div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap" id="mods"></div>
+</main>
+
+<section class="band" style="border-top:1px solid var(--line)">
+  <div class="wrap cols">
+    <div>
+      <h2>Claude দিয়ে শেখার নিয়ম</h2>
+      <ol class="rules">
+        <li><b>কোড নয়, ব্যাখ্যা চাইবেন।</b> "লিখে দাও" না বলে "কীভাবে কাজ করে বোঝাও" বা "ভুল কোথায়, শুধু hint দাও"।</li>
+        <li><b>Compiler error হুবহু পেস্ট করুন</b> আর জিজ্ঞেস করুন compiler কোন bug আটকাচ্ছে। Rust-এর error message নিজেই শিক্ষক।</li>
+        <li><b>JS/Python দিয়ে তুলনা চাইবেন।</b> "এটা JS-এ কেমন হতো?" বললে দ্রুত বসে যায়।</li>
+        <li><b>প্রতিটা মডিউল শেষে কুইজ নিন।</b> চেকপয়েন্ট পার না হলে পরের মডিউলে যাবেন না।</li>
+        <li><b>নিজে টাইপ করবেন।</b> নিজের কোড দিয়ে জিজ্ঞেস করুন "এটা কি idiomatic Rust?"</li>
+      </ol>
+    </div>
+    <div>
+      <h2>রিসোর্স</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>রিসোর্স</th><th>কখন</th></tr></thead>
+        <tbody>
+          <tr><td><b>The Rust Book</b> — doc.rust-lang.org/book</td><td>মডিউল ১–৯, মূল বই</td></tr>
+          <tr><td><b>Rustlings</b> — হাতে-কলমে ছোট exercise</td><td>পুরো সময়</td></tr>
+          <tr><td><b>Rust by Example</b> — doc.rust-lang.org/rust-by-example</td><td>রেফারেন্স</td></tr>
+          <tr><td><b>Comprehensive Rust</b> (Google)</td><td>রিভিশন</td></tr>
+          <tr><td><b>Exercism Rust track</b></td><td>মডিউল ৫-এর পর</td></tr>
+          <tr><td><b>Tokio tutorial</b> — tokio.rs</td><td>মডিউল ১০</td></tr>
+          <tr><td><b>docs.rs</b> — যেকোনো crate-এর ডকুমেন্টেশন</td><td>সবসময়</td></tr>
+        </tbody>
+      </table></div>
+      <h2 style="margin-top:28px">অগ্রগতির ব্যাকআপ</h2>
+      <p class="sm" style="margin:0 0 10px">অগ্রগতি এই ব্রাউজারেই থাকে। মাঝে মাঝে Export করে file রেখে দিন; অন্য ডিভাইসে বা ডেটা মুছে গেলে Import করুন।</p>
+      <p style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px"><button class="reset io" id="exp" type="button">Export (ডাউনলোড)</button><button class="reset io" id="imp" type="button">Import (file থেকে)</button><input type="file" id="file" accept="application/json,.json" hidden></p>
+      <p class="sm" id="iomsg" style="margin:0 0 14px" aria-live="polite"></p>
+      <p><button class="reset" id="reset" type="button">সব টিক মুছে নতুন করে শুরু</button> <span class="sm" id="resetq" hidden>নিশ্চিত? আবার চাপুন।</span></p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const M=[
+{t:"Setup ও Cargo",lv:0,wk:"সপ্তাহ ১",why:"Ubuntu-তে Rust বসানো আর Cargo চেনা। Cargo হলো npm/pip-এর মতো।",
+cmd:"sudo apt update\nsudo apt install -y build-essential pkg-config libssl-dev curl\ncurl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\nsource \"$HOME/.cargo/env\"\nrustc --version && cargo --version\ncargo install rustlings",
+tp:["build tools install (`build-essential`, `libssl-dev`)","rustup দিয়ে Rust install, `rustc --version` যাচাই","VS Code: rust-analyzer, CodeLLDB, Even Better TOML","`cargo new`, `cargo run`, `cargo check`, `cargo build --release`","`Cargo.toml` চেনা (package.json-এর মতো)","`cargo fmt` আর `cargo clippy` অভ্যাস করা","Rustlings: `rustlings init` চালিয়ে intro শেষ"],
+st:"`hello_rust` প্রজেক্ট বানিয়ে চালান, নিজের নাম প্রিন্ট করুন",
+pr:["rustup, rustc আর cargo, তিনটার কাজ আলাদা কীভাবে? nvm, node, npm-এর সাথে তুলনা করে বোঝাও।","Cargo.toml file-এর প্রতিটা অংশ লাইন ধরে ব্যাখ্যা করো।","cargo check আর cargo build-এর পার্থক্য কী, কখন কোনটা চালাব?"]},
+{t:"Basics: JS/Python থেকে Rust-এ",lv:0,wk:"সপ্তাহ ১–২",why:"যা আপনি জানেন তার Rust রূপ। নতুন কথা: সব default immutable, truthy/falsy নেই।",rl:"variables, functions, if, primitive_types",
+tp:["`let` আর `let mut`: কেন default immutable","Shadowing: একই নামে আবার `let`","Scalar type: `i32`, `u32`, `i64`, `usize`, `f64`, `bool`, `char`","Tuple আর array (`[i32; 5]`)","Function: parameter type বাধ্যতামূলক, `-> i32` return","Expression বনাম statement: শেষ লাইনে `;` না দিলে return","Control flow: `if`, `loop`, `while`, `for x in 0..10`","`println!` আর formatting: `{}`, `{:?}`","`as` দিয়ে type cast; null বা truthy/falsy নেই"],
+st:"Celsius↔Fahrenheit converter, FizzBuzz আর n-তম Fibonacci লিখুন",
+pr:["Rust-এ variable কেন default immutable? JS-এর const-এর সাথে পার্থক্য কী?","Shadowing আর mut-এর পার্থক্য ছোট উদাহরণ দিয়ে দেখাও।","i32, u32, usize কখন কোনটা ব্যবহার করব?","আমার এই কোডে error কেন আসছে? সমাধান না দিয়ে শুধু hint দাও: [কোড পেস্ট করুন]"]},
+{t:"Ownership ও Borrowing",star:1,lv:0,wk:"সপ্তাহ ২–৩",why:"Rust-এর আসল নতুন জিনিস। Garbage collector নেই, compiler নিয়ম দিয়ে memory সামলায়। তাড়াহুড়া করবেন না।",rl:"move_semantics",
+tp:["Stack বনাম heap: কোন data কোথায় থাকে","Ownership-এর ৩টা নিয়ম","Move: `let b = a;` এর পর `a` কেন বাতিল","Copy বনাম Clone (`.clone()`)","Function-এ পাঠালে ownership move হয়","Borrowing: `&T` আর `&mut T`","নিয়ম: অনেক `&T` অথবা একটাই `&mut T`","Dangling reference কেন হয় না","Slice: `&str`, `&[i32]`"],
+st:"`first_word(s: &String) -> &str` লিখুন; ইচ্ছা করে ৩টা borrow error বানিয়ে ঠিক করুন, কারণ নিজের ভাষায় লিখে রাখুন",
+cp:"কোড না চালিয়েই বলতে পারছেন কোন লাইনে borrow error হবে? তাহলে এগোন।",
+pr:["Rust-এর ownership JS-এর garbage collection থেকে কীভাবে আলাদা? সহজ উদাহরণ দিয়ে বোঝাও।","let s2 = s1; এর পর s1 কেন ব্যবহার করা যায় না, অথচ i32-এ কেন যায়?","একসাথে একটা &mut আর একটা & কেন রাখা যায় না? এটা কোন bug আটকায়?","Ownership আর borrowing নিয়ে আমাকে ৫টা কুইজ দাও। আমি উত্তর দেওয়ার পর মিলিয়ে দেখাবে।"]},
+{t:"Struct, Enum, Pattern Matching",lv:0,wk:"সপ্তাহ ৩",why:"Rust-এ class নেই, আছে struct + impl। আর null-এর বদলে Option।",rl:"structs, enums, options",
+tp:["Struct, field, struct update syntax","`impl` block: method (`&self`, `&mut self`, `self`)","Associated function `new()`","`#[derive(Debug, Clone, PartialEq)]`","Enum, যার ভেতরে data থাকতে পারে","`Option<T>`: `Some` আর `None`","`match`: সব case cover বাধ্যতামূলক","`if let`, `let else`","Destructuring আর match guard"],
+st:"প্রজেক্ট ধাপ ১ — Prompt Vault শুরু: `Prompt` struct (title, body, tags) আর `Category` enum বানান",
+pr:["Rust-এর struct আর impl-কে JS class-এর সাথে তুলনা করে দেখাও।","&self, &mut self আর self, method-এ কোনটা কখন নেব?","Rust-এ null নেই কেন? Option কীভাবে null bug আটকায়?","match আর if let কখন কোনটা?"]},
+{t:"Error Handling",lv:1,wk:"সপ্তাহ ৪",why:"try/catch নেই। Error হলো সাধারণ value, আর `?` দিয়ে উপরে পাঠানো হয়।",rl:"error_handling",
+tp:["`panic!`: যে error থেকে ফেরা যায় না","`Result<T, E>`: `Ok` আর `Err`","`unwrap()`, `expect()` কখন ঠিক, কখন বিপজ্জনক","`?` operator","`unwrap_or`, `map`, `and_then`, `ok_or`","নিজের error enum বানানো","`From` trait দিয়ে error convert","`anyhow` (app) বনাম `thiserror` (library)"],
+st:"প্রজেক্ট ধাপ ২ — খালি title বা body হলে panic না করে `Err` ফেরত দিন, সুন্দর error message দেখান",
+pr:["Rust-এ try/catch নেই কেন? Result আর ? কীভাবে কাজ করে?","unwrap() production কোডে কেন খারাপ? কখন ঠিক আছে?","anyhow আর thiserror-এর পার্থক্য কী, কোনটা কখন?"]},
+{t:"Collections, String, Iterator, Closure",lv:1,wk:"সপ্তাহ ৪–৫",why:"রোজকার কাজের টুল। JS-এর `map().filter()` এখানে iterator chain।",rl:"vecs, strings, hashmaps, iterators",
+tp:["`Vec<T>`: বানানো, push, index, loop","`String` বনাম `&str`","UTF-8 আর বাংলা: `.len()` বনাম `.chars().count()`","`HashMap`, `entry().or_insert()`","`HashSet`","Closure: `|x| x + 1`, `move`","`iter()`, `iter_mut()`, `into_iter()`","`map`, `filter`, `collect`, `fold`, `enumerate`","Iterator lazy কেন"],
+st:"প্রজেক্ট ধাপ ৩ — tag দিয়ে prompt খোঁজা আর কোন tag কতবার এসেছে গোনা (HashMap + iterator)",
+pr:["String আর &str-এর পার্থক্য সহজ ভাষায় বোঝাও। function parameter-এ কোনটা নেব?","Rust-এ বাংলা string নিয়ে কাজ করার সময় কী কী খেয়াল রাখতে হবে?","iter(), iter_mut() আর into_iter()-এর পার্থক্য কী?","এই JS কোডটা Rust iterator দিয়ে লিখতে আমাকে গাইড করো, পুরো উত্তর দিও না: [কোড]"]},
+{t:"Module, Cargo, Testing",lv:1,wk:"সপ্তাহ ৫–৬",why:"কোড ভাগ করে সাজানো, crate ব্যবহার আর test লেখা। এখানে প্রথম পূর্ণ প্রজেক্ট দাঁড়াবে।",rl:"modules, tests",
+tp:["Package, crate, module: তিনটার পার্থক্য","`mod`, `pub`, `use`, `super`","File দিয়ে module ভাগ করা","`main.rs` বনাম `lib.rs`","crates.io থেকে crate নেওয়া, docs.rs পড়া","`#[test]`, `assert_eq!`, `tests/` folder","`clap` দিয়ে CLI command","`serde` + `serde_json` দিয়ে JSON save/load"],
+st:"প্রজেক্ট ধাপ ৪ (v1) — Prompt Vault CLI: `add`, `list`, `search`, `remove`, JSON file-এ save, প্রতিটা function-এর test",
+pr:["Rust-এর module system JS-এর import/export থেকে কীভাবে আলাদা?","একটা মাঝারি CLI project-এর folder structure কেমন হওয়া উচিত?","clap দিয়ে subcommand সহ CLI বানাতে ধাপে ধাপে গাইড করো, পুরো কোড একবারে দিও না।"]},
+{t:"Generics, Traits, Lifetimes",star:1,lv:1,wk:"সপ্তাহ ৬–৭",why:"দ্বিতীয় কঠিন জায়গা। Trait হলো TypeScript interface-এর শক্তিশালী রূপ।",rl:"generics, traits, lifetimes",
+tp:["Generics: function, struct, enum-এ `<T>`","Trait বানানো ও implement, default method","Trait bound, `impl Trait`, `where`","`Display`, `Default`, `From`/`Into`","`Box<dyn Trait>`: static বনাম dynamic dispatch","নিজের type-এ `Iterator` implement","Lifetime `'a` কী, কেন লাগে","Lifetime elision rules","Struct-এ reference রাখা, `'static`"],
+st:"প্রজেক্ট ধাপ ৫ — `Storage` trait বানান; `JsonStorage` আর `MemoryStorage` দুটোই implement করুন, test-এ MemoryStorage ব্যবহার করুন",
+cp:"নিজে trait bound-ওয়ালা generic function লিখতে পারছেন, আর lifetime error দেখে ভয় পাচ্ছেন না? তাহলে আপনি intermediate।",
+pr:["Rust trait আর TypeScript interface-এর মিল ও পার্থক্য কী?","impl Trait আর Box<dyn Trait> কখন কোনটা ব্যবহার করব?","Lifetime কেন লাগে? compiler কোন সমস্যা আটকাচ্ছে? খুব সহজ উদাহরণ দাও।"]},
+{t:"Smart Pointers",lv:2,wk:"সপ্তাহ ৮",why:"যখন সাধারণ ownership যথেষ্ট নয়: একাধিক owner, heap-এ data, runtime borrow।",rl:"smart_pointers",
+tp:["`Box<T>` আর recursive type","`Deref` আর `Drop` trait","`Rc<T>`: একাধিক owner","`RefCell<T>`: interior mutability","`Rc<RefCell<T>>` pattern","`Weak<T>` দিয়ে reference cycle এড়ানো"],
+st:"`Box` দিয়ে একটা binary tree, আর `Rc<RefCell<>>` দিয়ে ছোট একটা graph বানান",
+pr:["Box, Rc আর RefCell কোনটা কোন সমস্যা সমাধান করে? একটা টেবিল বানাও।","Interior mutability কী, কখন দরকার হয়?"]},
+{t:"Concurrency: Threads",lv:2,wk:"সপ্তাহ ৮–৯",why:"Rust compile-time-এই data race আটকায়, তাই একাধিক thread নিয়ে ভয় কম।",rl:"threads",
+tp:["`thread::spawn` আর `join`","`move` closure আর thread","Channel (`mpsc`) দিয়ে message পাঠানো","`Arc<T>`: thread-safe Rc","`Mutex`, `RwLock`, `Arc<Mutex<T>>`","`Send` আর `Sync` trait","`rayon` দিয়ে `par_iter()`"],
+st:"প্রজেক্ট ধাপ ৬ — ১০,০০০ নমুনা prompt-এ `rayon` দিয়ে parallel search, আগের সাথে সময় তুলনা",
+pr:["Rust কীভাবে compile-time-এ data race আটকায়? Send আর Sync কী?","Node.js-এর single thread event loop আর Rust thread-এর পার্থক্য কী?","Arc<Mutex<T>> কেন লাগে, শুধু Mutex দিয়ে কেন হয় না?"]},
+{t:"Async Rust ও Tokio",lv:2,wk:"সপ্তাহ ৯–১০",why:"Network আর API-এর কাজ। JS-এ async built-in, Rust-এ runtime (Tokio) আলাদা লাগে।",
+tp:["`async fn`, `.await`, `Future` lazy কেন","Runtime কেন আলাদা লাগে","`#[tokio::main]`, `tokio::spawn`","`tokio::join!`, `tokio::select!`","`reqwest`: HTTP client","`serde` দিয়ে API-এর JSON parse","`tokio::sync::Mutex`","Thread বনাম async: কখন কোনটা"],
+st:"প্রজেক্ট ধাপ ৭ — একসাথে ১০টা URL থেকে prompt import করুন (`reqwest` + `join`), সময় মাপুন",
+pr:["JS-এর Promise/async-await আর Rust-এর Future/async-এর পার্থক্য কী?","Rust-এ Future lazy কেন? .await না দিলে কী হয়?","tokio::spawn আর std::thread::spawn-এর পার্থক্য কী?"]},
+{t:"Macro, Unsafe, Performance",lv:2,wk:"সপ্তাহ ১০",why:"অ্যাডভান্সড টুলবক্স: কোড দিয়ে কোড লেখা, নিয়মের বাইরে যাওয়ার নিরাপদ উপায়, আর গতি মাপা।",
+tp:["`macro_rules!` দিয়ে declarative macro","Procedural আর derive macro কী (পরিচিতি)","`unsafe` কখন, কেন, কতটুকু","FFI: C library call-এর ধারণা","`criterion` দিয়ে benchmark","Flamegraph দিয়ে profiling","Release profile: `opt-level`, LTO"],
+st:"নিজের একটা `hashmap!` macro বানান; criterion দিয়ে দুটো search পদ্ধতির গতি তুলনা করুন",
+pr:["macro_rules! কীভাবে কাজ করে? একটা ছোট macro ধাপে ধাপে বানাতে গাইড করো।","unsafe Rust-এ কী কী করা যায়, আর এটা কেন বিপজ্জনক?","আমার Rust কোড ধীর হলে কীভাবে profile করব?"]},
+{t:"Web Backend: Axum",lv:3,wk:"সপ্তাহ ১১",why:"Express বা FastAPI জানলে দ্রুত ধরবেন। ফল: একটা ছোট, দ্রুত single binary।",
+tp:["Axum `Router` আর handler","Extractor: `Path`, `Query`, `Json`, `State`","`Arc<AppState>` দিয়ে shared state","`tower-http`: CORS, logging","`sqlx` + PostgreSQL, migration","`IntoResponse` দিয়ে API error","JWT auth + `argon2` password hash","`tracing` দিয়ে logging","Docker multi-stage build"],
+st:"প্রজেক্ট ধাপ ৮ (v2) — Prompt Vault REST API: CRUD, JWT auth, PostgreSQL, Docker-এ deploy",
+pr:["Axum-এর extractor কী? Express-এর req.params, req.body-এর সাথে তুলনা করো।","Axum + sqlx + Postgres project-এর folder structure কেমন হবে?","Axum-এ JWT auth middleware ধাপে ধাপে বানাতে সাহায্য করো।","Rust binary-কে Docker-এ ছোট size-এ কীভাবে deploy করব?"]},
+{t:"Rust + AI",lv:3,wk:"সপ্তাহ ১২",why:"AI-এর production layer: দ্রুত inference, data pipeline, আর Python-এর পাশে Rust (sidecar pattern)।",
+cmd:"python3 -m venv .venv && source .venv/bin/activate\npip install maturin\nmaturin new my_rust_ext   # bindings: pyo3\ncd my_rust_ext && maturin develop",
+tp:["`reqwest` + `serde` দিয়ে LLM API call","SSE streaming response handle করা","PyO3 + maturin: Python থেকে Rust function call","Polars দিয়ে দ্রুত data processing","Candle দিয়ে ছোট model চালানো","`ort` (ONNX Runtime) দিয়ে inference","Rust দিয়ে MCP server-এর মূল ধারণা"],
+st:"প্রজেক্ট ধাপ ৯ (v3) — Prompt Vault-এ Run endpoint: saved prompt LLM-এ পাঠিয়ে streaming উত্তর; embedding দিয়ে মিল আছে এমন prompt খোঁজা",
+pr:["PyO3 দিয়ে Rust function Python থেকে call করার পুরো প্রক্রিয়া ধাপে ধাপে দেখাও।","Rust-এ LLM API-এর streaming response কীভাবে handle করব?","Candle দিয়ে একটা ছোট embedding model load করে inference কীভাবে চালাব?","Rust দিয়ে একটা MCP server-এর basic structure দেখাও।"]},
+{t:"Final Project ও Portfolio",lv:3,wk:"সপ্তাহ ১৩–১৪",why:"যা শিখলেন সব এক জায়গায়। এটাই আপনার Rust portfolio।",
+tp:["একটা বেছে নিন: AI API Gateway, PyO3 text-processing service, বা CLI AI assistant","Architecture আর feature list লিখে ফেলা","Error handling, test আর logging সম্পূর্ণ করা","GitHub Actions-এ `cargo test` + `clippy`","README: কীভাবে চালাবেন, screenshot, benchmark","Release binary আর Docker image"],
+st:"Final project GitHub-এ publish করুন, README সহ",
+pr:["আমার final project-এর জন্য একটা architecture plan দাও: [project বর্ণনা]","Rust project-এর জন্য GitHub Actions CI কীভাবে সেটআপ করব?","আমার এই Rust কোড review করো: idiomatic কি না, কোথায় উন্নত করা যায়? [কোড]"]}
+];
+const PH=["বেসিক","ইন্টারমিডিয়েট","অ্যাডভান্সড","বাস্তব প্রয়োগ"];
+const PHS=["ভিত্তি তৈরি","Rust-এর মূল শক্তি","গভীরে যাওয়া","কাজে লাগানো"];
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");
+const plain=s=>s.replace(/`/g,"");
+const ids=i=>[...M[i].tp.map((_,j)=>"m"+i+"-"+j),"m"+i+"-s"];
+const ALL=M.flatMap((_,i)=>ids(i));
+const COPY=[];
+let done=new Set();
+
+document.getElementById("track").innerHTML=M.map((m,i)=>`<button class="stn" type="button" data-go="${i}" title="${esc(m.t)}"><span class="ring" style="--p:0"><span>${bn(i)}</span></span><small>${i%2?"":esc(m.wk.replace("সপ্তাহ ","স "))}</small></button>`).join("");
+
+let html="",lastLv=-1;
+M.forEach((m,i)=>{
+  if(m.lv!==lastLv){lastLv=m.lv;html+=`<div class="phase-h"><h2>${PH[m.lv]}</h2><span>${PHS[m.lv]}</span></div>`;}
+  const prompts=m.pr.map(p=>{COPY.push(p);return `<li><span>${esc(p)}</span><button class="copy" type="button" data-c="${COPY.length-1}">কপি</button></li>`}).join("");
+  let cmd="";
+  if(m.cmd){COPY.push(m.cmd);cmd=`<h3>কমান্ড</h3><div class="cmdbox"><pre>${esc(m.cmd)}</pre><button class="copy" type="button" data-c="${COPY.length-1}">কপি</button></div>`;}
+  html+=`<details class="mod" id="mod${i}" data-i="${i}"><summary><span class="mring" style="--p:0"><span>${bn(i)}</span></span><span><span class="st">${esc(m.t)}${m.star?" ★":""}</span><br><span class="sm">${esc(m.wk)} · ${esc(m.why)}</span></span><span class="cnt" id="cnt${i}"></span></summary>
+  <div class="body"><div><h3>যা শিখবেন</h3><ul class="tp">${m.tp.map((t,j)=>`<li data-id="m${i}-${j}"><label><input type="checkbox" id="m${i}-${j}"><span>${fmt(t)}</span></label></li>`).join("")}<li class="step" data-id="m${i}-s"><label><input type="checkbox" id="m${i}-s"><span><b>${m.st.startsWith("প্রজেক্ট")?"":"অনুশীলন — "}</b>${fmt(m.st)}</span></label></li></ul>${m.cp?`<div class="chk">✓ চেকপয়েন্ট: ${esc(m.cp)}</div>`:""}</div>
+  <div>${cmd}${m.rl?`<p class="meta">Rustlings: <code>${esc(m.rl)}</code></p>`:""}<h3>Claude-কে জিজ্ঞেস করুন</h3><ul class="pr">${prompts}</ul></div></div></details>`;
+});
+document.getElementById("mods").innerHTML=html;
+
+function update(){
+  ALL.forEach(id=>{const el=document.getElementById(id);if(el){el.checked=done.has(id);el.closest("li").classList.toggle("done",done.has(id));}});
+  const stn=document.querySelectorAll(".stn");
+  M.forEach((m,i)=>{
+    const a=ids(i),n=a.filter(x=>done.has(x)).length,p=Math.round(n/a.length*100);
+    const d=document.getElementById("mod"+i);
+    d.querySelector(".mring").style.setProperty("--p",p);d.classList.toggle("full",n===a.length);
+    document.getElementById("cnt"+i).textContent=bn(n)+"/"+bn(a.length);
+    stn[i].querySelector(".ring").style.setProperty("--p",p);stn[i].classList.toggle("full",n===a.length);
+  });
+  const n=ALL.filter(x=>done.has(x)).length;
+  document.getElementById("pct").textContent=bn(Math.round(n/ALL.length*100))+"%";
+  document.getElementById("pctl").textContent=bn(n)+"/"+bn(ALL.length)+"টা ধাপ শেষ";
+  const nx=ALL.find(x=>!done.has(x)),box=document.getElementById("next");
+  if(!nx){box.innerHTML="<b>অভিনন্দন</b>পুরো রোডম্যাপ শেষ!";return null;}
+  const [mi,ti]=nx.slice(1).split("-"),m=M[+mi];
+  const txt=ti==="s"?m.st:m.tp[+ti];
+  box.innerHTML=`<b>পরবর্তী ধাপ · মডিউল ${bn(mi)}</b>${esc(plain(txt))} <a href="#mod${mi}" data-go="${mi}">যান →</a>`;
+  return +mi;
+}
+function go(i){const d=document.getElementById("mod"+i);if(!d)return;d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"});}
+function openNext(){const i=update();if(i!==null&&i!==undefined)document.getElementById("mod"+i).open=true;}
+
+function loadLocal(){try{done=new Set(JSON.parse(localStorage.getItem("rustdone")||"[]"));}catch(e){done=new Set();}}
+function saveLocal(){try{localStorage.setItem("rustdone",JSON.stringify([...done]));}catch(e){}}
+const saveEl=document.getElementById("save");
+
+function toggle(id,on){
+  if(on)done.add(id);else done.delete(id);
+  update();
+  saveLocal();
+}
+
+document.addEventListener("change",e=>{const t=e.target;if(t.matches(".tp input"))toggle(t.id,t.checked);});
+document.addEventListener("click",async e=>{
+  const g=e.target.closest("[data-go]");
+  if(g){e.preventDefault();go(+g.dataset.go);return;}
+  const b=e.target.closest("button.copy");
+  if(b){
+    const text=COPY[+b.dataset.c];let ok=false;
+    try{await navigator.clipboard.writeText(text);ok=true;}catch(err){
+      try{const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove();}catch(e2){}
+    }
+    const old=b.textContent;b.textContent=ok?"কপি হয়েছে":"সিলেক্ট করে কপি করুন";b.classList.toggle("ok",ok);
+    setTimeout(()=>{b.textContent=old;b.classList.remove("ok");},1600);
+  }
+});
+let armed=false;
+document.getElementById("reset").addEventListener("click",()=>{
+  const q=document.getElementById("resetq");
+  if(!armed){armed=true;q.hidden=false;setTimeout(()=>{armed=false;q.hidden=true;},4000);return;}
+  armed=false;q.hidden=true;
+  done=new Set();update();saveLocal();
+});
+
+loadLocal();openNext();
+saveEl.textContent="অগ্রগতি এই ব্রাউজারে সেভ হচ্ছে। নিচে Export দিয়ে ব্যাকআপ রাখুন।";
+const io=document.getElementById("iomsg");
+document.getElementById("exp").addEventListener("click",()=>{
+  const d=new Date(),day=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const blob=new Blob([JSON.stringify({app:"rust-roadmap",version:1,saved:d.toISOString(),done:[...done]},null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="rust-progress-"+day+".json";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  io.textContent="ব্যাকআপ ডাউনলোড হয়েছে ("+bn(done.size)+"টা ধাপ)।";
+});
+const fileEl=document.getElementById("file");
+document.getElementById("imp").addEventListener("click",()=>fileEl.click());
+fileEl.addEventListener("change",async()=>{
+  const f=fileEl.files[0];fileEl.value="";if(!f)return;
+  try{
+    const j=JSON.parse(await f.text()),arr=Array.isArray(j)?j:j.done;
+    if(!Array.isArray(arr))throw 0;
+    const ok=arr.filter(x=>typeof x==="string"&&ALL.includes(x));
+    done=new Set(ok);saveLocal();openNext();
+    io.textContent="Import সম্পন্ন: "+bn(ok.length)+"টা ধাপ ফিরে এসেছে।";
+  }catch(e){io.textContent="এই file পড়া গেল না। Export করা .json file বেছে নিন।";}
+});
+}
+</script>
+</body>
+</html>
